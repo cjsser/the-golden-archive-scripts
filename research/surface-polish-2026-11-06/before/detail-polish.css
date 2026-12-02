@@ -1,0 +1,28 @@
+/* Small visual studies in the Home collection cards. */
+.chapter-grid .chapter-story,.chapter-grid .chapter-sound,.chapter-grid .chapter-models,.chapter-grid .chapter-world{min-height:214px}
+.chapter-timeline{position:absolute;left:22px;right:22px;top:60px;display:flex;justify-content:space-between;color:#c3ac75;pointer-events:none}
+.chapter-timeline:before{content:'';height:1px;background:linear-gradient(90deg,#a88b46,#c6b27b,#665b41);position:absolute;left:5px;right:5px;top:5px}
+.chapter-timeline span{position:relative;display:grid;justify-items:center;gap:10px}
+.chapter-timeline i{display:block;width:10px;height:10px;border:1px solid #c5ad76;border-radius:50%;background:#151715;box-shadow:0 0 0 4px #151715}
+.chapter-timeline span:first-child i{background:#c5ad76}
+.chapter-timeline time{font:8px var(--mono);letter-spacing:.3px;color:#a7a79b}
+.chapter-waveform{position:absolute;left:22px;right:22px;top:45px;height:58px;overflow:hidden;pointer-events:none}
+.chapter-waveform svg{width:100%;height:100%;display:block;overflow:visible}
+.chapter-waveform polygon{fill:#bc9b4b24}
+.chapter-waveform polyline{fill:none;stroke:#c5ad76;stroke-width:1;vector-effect:non-scaling-stroke}
+.chapter-waveform .wave-axis{fill:none;stroke:#bc9b4b44;stroke-width:.7;vector-effect:non-scaling-stroke}
+.wave-scan{position:absolute;top:0;bottom:0;width:1px;background:#eee0b3;left:0;opacity:0;box-shadow:0 0 9px 2px #dfc98330}
+.chapter-sound:hover .wave-scan,.chapter-sound:focus-visible .wave-scan{opacity:.7;animation:wave-trace 3s linear infinite}
+@keyframes wave-trace{to{left:100%}}
+.chapter-grid .chapter-models{background:radial-gradient(ellipse at 100% 40%,#333328,#101313 75%)}
+.chapter-sculpture{position:absolute;inset:13px -12px 0 41%;pointer-events:none;z-index:-1}
+.chapter-sculpture canvas{position:absolute;inset:0;width:100%;height:100%;max-width:100%;display:block}
+.chapter-sculpture img{width:100%;height:100%;object-fit:contain;mix-blend-mode:lighten;opacity:.8}
+.chapter-sculpture[data-ready=true] img{visibility:hidden}
+.chapter-grid .chapter-models:after{background:linear-gradient(90deg,#101313bd,transparent 86%);z-index:-2}
+.chapter-models .chapter-text{right:35%;text-shadow:0 2px 12px #000}
+.chapter-models .chapter-text small{max-width:110px;line-height:1.5}
+@media(max-width:1100px) and (min-width:761px){.chapter-grid .chapter{padding:17px}.chapter-timeline{left:17px;right:17px}.chapter-timeline time{font-size:7px}.chapter-models .chapter-text{left:17px}.chapter-models .chapter-text b{font-size:16px}}
+@media(max-width:760px){.chapter-grid .chapter-story,.chapter-grid .chapter-sound,.chapter-grid .chapter-models,.chapter-grid .chapter-world{min-height:210px}.chapter-timeline{left:16px;right:16px;top:59px}.chapter-timeline time{font-size:7px;letter-spacing:0}.chapter-timeline span{gap:10px}.chapter-timeline i{width:7px;height:7px;box-shadow:0 0 0 3px #151715}.chapter-timeline:before{top:3px;left:3px;right:3px}.chapter-waveform{left:16px;right:16px;top:48px;height:48px}.chapter-sculpture{inset:29px -5px 56px 24%}.chapter-models .chapter-text{right:12px}.chapter-models .chapter-text small{max-width:none}.chapter-models .chapter-text b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.chapter-sound:hover .wave-scan,.chapter-sound:focus-visible .wave-scan{animation:none;left:50%}}
+@media(min-width:761px) and (max-height:850px){.night-hero .object-bottom{bottom:78px}}

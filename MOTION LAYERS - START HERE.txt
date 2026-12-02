@@ -1,0 +1,96 @@
+THE GOLDEN ARCHIVE — MOVEMENT & VOICE LAYERS
+Added 17 November 2026
+
+OPEN THE EXHIBITION
+Double-click Start Exhibition.cmd and keep its server window open.
+Visit http://127.0.0.1:8765/ and refresh the page after this update.
+The browser plays saved local motion and audio. Visitors do not need CUDA,
+TensorRT, Blender, MotionBricks or an API account to view the exhibition.
+
+SCULPTURES
+Every one of the 48 sculptures has three movement buttons immediately below
+Sculpture / Surface particles. The choices reflect the player's role and the
+source sculpture's pose. For example, Messi retains a seated leg extension;
+Yashin has a high save. Click a movement to loop it. Click the active button
+again to restore the original photographed pose. The material blend and surface
+particle mode continue to work during movement.
+
+Download animated sculpture saves a GLB with 19 bones, skin weights and all
+three animation clips. The existing static sculpture download is preserved.
+All 48 animated files are also in public/motion/rigs/.
+
+GOLDEN WORLD / LAYER 1
+The original museum remains the default layer. Its original pedestals,
+colour-to-particle selection, conversations and historical audio are retained.
+
+GOLDEN WORLD / LAYER 2
+Select a player directly in the scene, or use Select an exhibit below it.
+Individual pedestals and the conversation panel are absent in this layer.
+Choose Plaster, Colour or Particles. Intensity expands the selected player's
+nearest neighbourhood: low values activate one figure, around 35–36% activates
+six or seven, and 100% activates all 48. Larger fields form local groups of up
+to seven players with facing changes and passing-ball choreography.
+The camera opens out as intensity approaches 100%.
+
+GOLDEN WORLD / LAYER 3
+Only the outer architecture, central trophy, fixed voice markers and names
+remain initially. Click a marker to loop that player's original 10–15 second
+recording from The Voice, with a coloured moving skeleton and motion trails.
+Increase intensity to add nearby recordings and skeletons, up to all 48.
+The selected recording is given more weight and the combined level is bounded.
+Spatial sound follows the viewing camera. This layer uses original historical
+recordings, not the reconstructed conversation voices.
+
+SHARED CONTROLS
+Pause freezes movement and stops Layer 3 audio; Resume restarts its loops.
+Reset, or Intensity = 0, stops all voices and clears active motion and trails.
+Changing layers or leaving Golden World also stops the outgoing audio.
+Drag to orbit, scroll to approach, or use WASD / arrow keys to move.
+Layer tabs, intensity, pause and reset stay accessible in full screen.
+
+WHAT MOTIONBRICKS DOES HERE
+The official NVIDIA MotionBricks SOMA engine was actually run locally on an
+RTX 5070 Laptop GPU. Authored football target poses were supplied to the model;
+it generated the motion between them. Eight shared movement families contain
+1,185 saved frames at 30 FPS. Each sculpture has its own fitted 19-joint rig,
+four skin influences per vertex, and three selected/retargeted actions.
+There are 144 embedded player/action clips across the 48 GLB files.
+
+These are interpretive, pose-relative movement studies. They are not historical
+motion capture of the named players. Seated and airborne source sculptures keep
+their defining pose; hidden joints and depth are estimated. The group scenes
+are authored passing choreography, not a physics-based football simulation.
+
+PROJECT FILES
+public/motion/library.json       Actual baked MotionBricks output
+public/motion/skeleton.json      Original 77-joint SOMA reference
+public/motion/rigs/              48 fitted rigs, weights and animated GLBs
+public/motion-rig.js             GPU skinning and pose-relative retargeting
+public/motion-stage.js           Separate Layer 2 and Layer 3 scenes
+public/motion-ui.js              Additive controls and layer lifecycle
+public/spatial-voice.js          Original-recording loop and spatial mixing
+ml/motionbricks/                 Official source, required model and exporter
+research/motion-layers-2026-11-17/  Backups, validation and visual evidence
+
+The official source is retained with its licenses. The installed model and
+exporter can regenerate the baked library in an isolated NVIDIA environment;
+see research/motion-layers-2026-11-17/motionbricks/README.txt for details.
+The original Python installation was not replaced. No server inference or
+external account is required for normal exhibition playback.
+
+VALIDATION
+48/48 animated GLBs: 19 joints and exactly 3 animation clips each.
+All 144 player/action combinations sampled against the final real library:
+finite transforms, moving joints, and exact restoration of the original pose.
+48 bone overlays reviewed; difficult seated, kneeling and airborne poses
+received manual fitting corrections and additional deformation review.
+15 DOM/lifecycle checks, 14 spatial-audio checks and 13 existing narration
+regression checks pass. Mocked-engine tests are distinguished from browser QA.
+Real-browser checks cover sculpture animation, colour/particles, full-screen
+layer switching, 48 active figures/voice loops, and zero-intensity reset.
+
+Official project: https://nvlabs.github.io/motionbricks/
+Official source: https://github.com/NVlabs/motionbricks
+Source commit: 54fc563aeaaf819a753d72cc9fdc6713989cdd43
+Final library SHA256:
+00fde4945d6d3b2c75ee33a416b7f56d148c892395262fbac342523755be602f

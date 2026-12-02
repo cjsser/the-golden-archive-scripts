@@ -1,0 +1,14 @@
+.surface-controls{margin:24px 0;padding:20px 0;border-block:1px solid #343535}
+.surface-controls label{display:flex;justify-content:space-between;gap:12px;margin:24px 0 12px;font:10px monospace;letter-spacing:.1em;color:#aaa}
+.surface-controls output{color:#ddd}.surface-controls input{width:100%;margin-inline:0;accent-color:#bd9c5a;cursor:ew-resize}
+.model-layout>*{min-width:0}.model-view canvas{display:block;max-width:100%}.model-info .stat-line{gap:16px}.model-info .stat-line span:last-child{text-align:right;overflow-wrap:anywhere}
+.surface-controls button:disabled{opacity:.35;cursor:wait}.surface-controls input:focus-visible{outline:2px solid #d1b371;outline-offset:6px}
+.world-sequence{display:grid;gap:7px;padding:8px 12px;background:#080b0ce8;border:1px solid #54544a;font:11px monospace;letter-spacing:.06em}
+.world-sequence small{font-size:9px;color:#a9a99c}.chat-unlock{padding:22px;border-block:1px solid #35352f;color:#aaa;font:12px monospace}
+.chat-box[hidden],.chat-unlock[hidden]{display:none!important}
+.world-experience:fullscreen{background:#080b0c;display:flex;flex-direction:column;height:100vh;overflow:auto}
+.world-experience:fullscreen .world-shell{flex:1;min-height:40vh;height:auto;margin:0}
+.world-experience:fullscreen .world-information,.world-experience:fullscreen .chat-unlock{display:none}
+.world-experience:fullscreen .chat-box{flex:none;max-height:none;overflow:visible;padding:20px 36px;margin:0}
+.world-experience:fullscreen .chat-log{height:clamp(400px,46vh,640px);max-height:none}.world-experience canvas{cursor:grab}.world-experience canvas:active{cursor:grabbing}
+@media(max-width:700px){.world-sequence small{display:none}.world-experience:fullscreen .chat-box{padding:12px;grid-template-columns:1fr;max-height:none}.world-experience:fullscreen .chat-box>div:first-child{display:none}}

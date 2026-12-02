@@ -1,0 +1,1 @@
+{"name":"ballon-dor-in-circulation","private":true,"type":"module","scripts":{"start":"python server.py","check":"node --check public/app.js && node --check public/world.js"},"dependencies":{"three":"0.180.0"},"devDependencies":{"esbuild":"^0.28.2","happy-dom":"^21.0.4"}}

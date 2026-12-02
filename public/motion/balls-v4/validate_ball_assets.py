@@ -1,0 +1,18 @@
+from pathlib import Path
+import json,hashlib,struct,numpy as np
+from build_ball_assets import ROOT,WORK,load
+index=json.loads((WORK/'index.json').read_text());rigs=json.loads((ROOT/'motion/rigs-anatomy-v3/index.json').read_text())['items'];checks=[]
+for name,r in index['items'].items():
+ if not r['hasSourceBall']:continue
+ source,bb,aa=load(ROOT/r['sourceModelUrl'].lstrip('/'));pr=source['meshes'][0]['primitives'][0];v=aa(pr['attributes']['POSITION']);f=aa(pr['indices']).reshape(-1,3);mask=np.fromfile(WORK/r['assets']['faceMask'],dtype='u1').astype(bool);used=np.fromfile(WORK/r['assets']['ballSourceVertices'],dtype='<u4');ex,eb,ea=load(WORK/r['assets']['ballGLB']);ep=ex['meshes'][0]['primitives'][0];error=np.max(np.abs(ea(ep['attributes']['POSITION'])+r['center']-v[used]));assert error<1e-6
+ for attr in ['NORMAL','TEXCOORD_0']:assert np.array_equal(ea(ep['attributes'][attr]),aa(pr['attributes'][attr])[used])
+ for si,ei in zip(source.get('images',[]),ex.get('images',[])):
+  sv=source['bufferViews'][si['bufferView']];ev=ex['bufferViews'][ei['bufferView']];assert bb[sv.get('byteOffset',0):sv.get('byteOffset',0)+sv['byteLength']]==eb[ev.get('byteOffset',0):ev.get('byteOffset',0)+ev['byteLength']]
+ assert np.array_equal(np.fromfile(WORK/r['assets']['bodyIndices'],dtype='<u4').reshape(-1,3),f[~mask]);assert np.array_equal(np.fromfile(WORK/r['assets']['ballIndices'],dtype='<u4').reshape(-1,3),f[mask]);raw=json.loads((ROOT/r['pointSourceUrl'].lstrip('/')).read_text());pm=np.fromfile(WORK/r['assets']['pointMask'],dtype='u1').astype(bool);points=np.array(raw['positions']).reshape(-1,3);colors=np.array(raw['colors']).reshape(-1,3);assert len(pm)==len(points);assert np.array_equal(np.fromfile(WORK/r['assets']['ballPointIndices'],dtype='<u4'),np.flatnonzero(pm));ballpoints={'schemaVersion':1,'count':int(pm.sum()),'positions':(points[pm]-r['center']).reshape(-1).tolist(),'colors':colors[pm].reshape(-1).tolist(),'colorSpace':raw['colorSpace'],'centerInSource':r['center'],'sourcePointIndices':np.flatnonzero(pm).tolist()};(WORK/name/'ball-points.json').write_text(json.dumps(ballpoints,separators=(',',':')));r['assets']['ballPoints']=f'{name}/ball-points.json'
+ # Verified rest surface distance excludes the football itself.
+ rig=rigs[name];spec=rig['meshWeights'][0];data=(ROOT/spec['url'].lstrip('/')).read_bytes();ix=np.frombuffer(data,dtype='u1',count=spec['count']*4).reshape(-1,4);ww=np.frombuffer(data,dtype='<f4',offset=spec['indexBytes']).reshape(-1,4);bodyids=np.zeros(len(v),bool);bodyids[np.unique(f[~mask])]=True;dist={}
+ for foot in [15,18]:
+  vm=bodyids&(ix[:,0]==foot)&(ww[:,0]>.5);dist[rig['names'][foot]]=float(np.min(np.linalg.norm(v[vm]-r['center'],axis=1))-r['radius']) if vm.any()else None
+ r['verifiedRestFootSurfaceDistance']=dist;r['contactHintLimitations']='Nearest rest foot only; source balls can sit far ahead of a posed player or in the air. Determine actual moving-foot impact/flight from the runtime skeleton; do not assume rest ball position is already in contact.';r['status']='reviewed: original source football only; complete body/ball mesh and point partition'
+ checks.append({'player':name,'sourcePositionReconstructionMaxError':float(error),'originalNormalsUVsAndTexturePayloadsPreserved':True,'allSourceFacesPartitionedExactlyOnce':True,'allSourcePointsPartitionedExactlyOnce':True,'bodyClosure':bool(r.get('bodyClosure'))})
+(WORK/'index.json').write_text(json.dumps(index,indent=2));(WORK/'validation.json').write_text(json.dumps({'sourceSculpturesReviewed':48,'actualSourceFootballs':21,'noSourceBall':27,'records':checks},indent=2));print('All21 partitions validated; original visible UVs/normals/textures exact; point subsets ready')

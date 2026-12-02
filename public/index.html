@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#080909"><meta name="description" content="The lives behind the Ballon d’Or. Rediscover football memory through photographs, voices and point clouds.">
+ <title>The Golden Archive / Ballon d’Or</title>
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='35' fill='%23b18a40'/%3E%3Cpath d='m40 22 17 12-6 20H29l-6-20Z' fill='none' stroke='%23191815' stroke-width='3'/%3E%3C/svg%3E">
+ <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/night.css"><link rel="stylesheet" href="/sculpture-materials.css"><link rel="stylesheet" href="/detail-polish.css"><link rel="stylesheet" href="/motion-layers.css"><link rel="stylesheet" href="/football-drawing.css">
+ <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+ <script type="module" src="/app.js"></script>
+</head>
+<body>
+ <a class="skip" href="#main">Skip to content</a>
+ <header class="header">
+  <a class="wordmark" href="#home"><i class="brand-ball">◉</i> THE GOLDEN ARCHIVE<span>THE LIVES BEHIND THE BALLON D’OR</span></a>
+  <nav aria-label="Main navigation"><a href="#home">HOME</a><a href="#moments">THE MOMENT</a><a href="#world">GOLDEN WORLD ↗</a><button id="search-open" aria-label="Search the archive">⌕</button></nav>
+ </header>
+ <main id="main"><div class="initial-load">Opening a world of football memories…</div></main>
+ <nav id="chapter-nav" aria-label="Exhibition chapters"></nav>
+ <footer><span>THE GOLDEN ARCHIVE / AN INDEPENDENT BALLON D’OR EXHIBITION</span><span>EVERY MOMENT HAS A SOURCE.</span><button id="about-open">ABOUT THE ARCHIVE ↗</button></footer>
+ <dialog id="detail"><button class="close" aria-label="Close">×</button><div id="detail-content"></div></dialog>
+ <dialog id="search-dialog"><button class="close" aria-label="Close">×</button><div class="eyebrow">SEARCH THE ARCHIVE / THROUGH MEMORY</div><h2>Who would you like to meet?</h2><form id="global-search"><input id="global-query" aria-label="Search query" placeholder="Try Messi, left foot, Real Madrid, 1956, goalkeeper…" autocomplete="off"><button type="submit">SEARCH ↗</button></form><div id="search-results"></div></dialog>
+ <div id="toast" role="status"></div>
+ <svg id="football-cursor" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="m20 12 8 6-3 9H15l-3-9Zm0 0V3m8 15 9-5m-12 14 5 8m-15-8-5 8m2-17-9-5"/></svg>
+</body></html>

@@ -1,0 +1,100 @@
+/* Small visual studies in the Home collection cards. */
+.chapter-grid .chapter-story,.chapter-grid .chapter-sound,.chapter-grid .chapter-models,.chapter-grid .chapter-world{min-height:214px}
+.chapter-timeline{position:absolute;left:22px;right:22px;top:60px;display:flex;justify-content:space-between;color:#c3ac75;pointer-events:none}
+.chapter-timeline:before{content:'';height:1px;background:linear-gradient(90deg,#a88b46,#c6b27b,#665b41);position:absolute;left:5px;right:5px;top:5px}
+.chapter-timeline span{position:relative;display:grid;justify-items:center;gap:10px}
+.chapter-timeline i{display:block;width:10px;height:10px;border:1px solid #c5ad76;border-radius:50%;background:#151715;box-shadow:0 0 0 4px #151715}
+.chapter-timeline span:first-child i{background:#c5ad76}
+.chapter-timeline time{font:8px var(--mono);letter-spacing:.3px;color:#a7a79b}
+.chapter-waveform{position:absolute;left:22px;right:22px;top:45px;height:58px;overflow:hidden;pointer-events:none}
+.chapter-waveform svg{width:100%;height:100%;display:block;overflow:visible}
+.chapter-waveform polygon{fill:#bc9b4b24}
+.chapter-waveform polyline{fill:none;stroke:#c5ad76;stroke-width:1;vector-effect:non-scaling-stroke}
+.chapter-waveform .wave-axis{fill:none;stroke:#bc9b4b44;stroke-width:.7;vector-effect:non-scaling-stroke}
+.wave-scan{position:absolute;top:0;bottom:0;width:1px;background:#eee0b3;left:0;opacity:0;box-shadow:0 0 9px 2px #dfc98330}
+.chapter-sound:hover .wave-scan,.chapter-sound:focus-visible .wave-scan{opacity:.7;animation:wave-trace 3s linear infinite}
+@keyframes wave-trace{to{left:100%}}
+.chapter-grid .chapter-models{background:radial-gradient(ellipse at 100% 40%,#333328,#101313 75%)}
+.chapter-sculpture{position:absolute;inset:13px -12px 0 41%;pointer-events:none;z-index:-1}
+.chapter-sculpture canvas{position:absolute;inset:0;width:100%;height:100%;max-width:100%;display:block}
+.chapter-sculpture img{width:100%;height:100%;object-fit:contain;mix-blend-mode:lighten;opacity:.8}
+.chapter-sculpture[data-ready=true] img{visibility:hidden}
+.chapter-grid .chapter-models:after{background:linear-gradient(90deg,#101313bd,transparent 86%);z-index:-2}
+.chapter-models .chapter-text{right:35%;text-shadow:0 2px 12px #000}
+.chapter-models .chapter-text small{max-width:110px;line-height:1.5}
+@media(max-width:1100px) and (min-width:761px){.chapter-grid .chapter{padding:17px}.chapter-timeline{left:17px;right:17px}.chapter-timeline time{font-size:7px}.chapter-models .chapter-text{left:17px}.chapter-models .chapter-text b{font-size:16px}}
+@media(max-width:760px){.chapter-grid .chapter-story,.chapter-grid .chapter-sound,.chapter-grid .chapter-models,.chapter-grid .chapter-world{min-height:210px}.chapter-timeline{left:16px;right:16px;top:59px}.chapter-timeline time{font-size:7px;letter-spacing:0}.chapter-timeline span{gap:10px}.chapter-timeline i{width:7px;height:7px;box-shadow:0 0 0 3px #151715}.chapter-timeline:before{top:3px;left:3px;right:3px}.chapter-waveform{left:16px;right:16px;top:48px;height:48px}.chapter-sculpture{inset:29px -5px 56px 24%}.chapter-models .chapter-text{right:12px}.chapter-models .chapter-text small{max-width:none}.chapter-models .chapter-text b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.chapter-sound:hover .wave-scan,.chapter-sound:focus-visible .wave-scan{animation:none;left:50%}}
+@media(min-width:761px) and (max-height:850px){.night-hero .object-bottom{bottom:78px}}
+
+/* A wide celebration pose and the museum's clean architectural silhouette. */
+.chapter-sculpture{inset:24px -5px 46px 19%}
+.chapter-grid .chapter-world{background:#0a0d0d}
+.chapter-world .chapter-image{inset:18px 0 auto;width:100%;height:156px;object-fit:contain;object-position:center;opacity:.95;filter:brightness(1.45)}
+.chapter-grid .chapter-world:after{background:linear-gradient(0deg,#070909 0%,#070909a0 30%,transparent 72%)}
+@media(max-width:760px){.chapter-sculpture{inset:32px -3px 61px 3%}.chapter-world .chapter-image{top:27px;height:132px}.chapter-models .chapter-text small{font-size:6px;letter-spacing:.3px}}
+
+/* A visible, repeatable voice control belongs to each museum answer. */
+.answer-voice-controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px;margin-top:14px;padding-top:12px;border-top:1px solid #34402c}
+.answer-listen,.answer-stop{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:8px 12px;border:1px solid #8b7950;border-radius:3px;background:#191d12;color:#e1c994;font:600 11px/1.2 var(--mono);cursor:pointer!important}
+.answer-listen svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.answer-listen:hover,.answer-listen:focus-visible,.answer-stop:hover,.answer-stop:focus-visible{background:#302c1c;border-color:#d2bb7e;outline:2px solid #c3ab6d;outline-offset:3px}
+.answer-voice-controls[data-state="playing"] .answer-listen{background:#c7ad6f;color:#10150c}
+.answer-voice-controls[data-state="starting"] .answer-listen{border-style:dashed}
+.answer-voice-status{color:#a8b69c;font:11px/1.6 Arial,sans-serif}
+.answer-voice-controls[data-state="error"] .answer-voice-status{color:#e1b18f}
+.answer-stop[hidden]{display:none!important}
+.generated-voice audio[hidden]{display:none!important}
+@media(max-width:700px){.answer-voice-status{flex-basis:100%}.answer-listen,.answer-stop{min-height:42px}}
+
+/* Researched first-person museum conversations. */
+.first-person-answer{white-space:pre-line;line-height:1.75}.answer-sources{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:12px;font-size:11px}.story-scope-note{padding:10px 12px;border-left:2px solid var(--gold,#b6a16b);color:#c2bcaa;font-size:12px;line-height:1.6}
+
+/* The museum conversation contains only questions, answers and their audio. */
+#museum-chat{grid-template-columns:minmax(0,1fr);gap:0}
+#museum-chat .conversation{min-width:0}
+#museum-chat .chat-log{position:relative;min-height:300px;height:clamp(320px,35vh,480px);max-height:none;padding:20px 24px;overscroll-behavior:contain;scrollbar-gutter:stable}
+#museum-chat .chat-entry{padding:16px 0;white-space:normal}
+#museum-chat .chat-entry:first-child{padding-top:0}
+#museum-chat .chat-entry:last-child{padding-bottom:0;border-bottom:0}
+#museum-chat .chat-entry.user{font-size:14px}
+#museum-chat .chat-entry small{font:10px/1.5 var(--mono);letter-spacing:.06em}
+#museum-chat .first-person-answer{font-size:14px;line-height:1.85}
+#museum-chat .generated-voice{display:flex;align-items:center;gap:14px;margin:16px 0 0;padding:0;border:0;background:none;font:10px/1.5 var(--mono)}
+#museum-chat .voice-label{color:#c7ad6f;letter-spacing:.08em}
+#museum-chat .voice-duration{color:#869078}
+#museum-chat .answer-voice-controls{margin-top:8px;padding-top:0;border:0}
+#museum-chat .answer-voice-status{font-size:11px}
+#museum-chat .chat-empty{color:#91a084;font-size:14px;margin:0;padding:8px 0}
+.world-experience:fullscreen #museum-chat{padding:18px 30px}
+.world-experience:fullscreen #museum-chat .chat-log{height:clamp(300px,30vh,440px);margin-bottom:10px}
+.world-experience:fullscreen #museum-chat .chat-form{margin-top:10px}
+@media(max-width:700px){#museum-chat .chat-log{padding:16px;min-height:320px}#museum-chat .first-person-answer{font-size:13px}.world-experience:fullscreen #museum-chat{padding:14px}.world-experience:fullscreen .world-shell{min-height:360px}#museum-chat .answer-voice-status{line-height:1.5}}
+
+
+/* The selected player's original recording sits immediately to the right of Send. */
+#museum-chat .chat-compose-row{display:grid;grid-template-columns:minmax(0,1fr)300px;gap:18px;align-items:end}
+#museum-chat .original-recording{display:grid;gap:7px;min-width:0}
+#museum-chat .original-recording-label{color:#b8c4aa;font:11px/1.4 Arial,sans-serif}
+#museum-chat .original-recording audio{display:block;width:100%;height:46px;color-scheme:dark}
+@media(max-width:760px){#museum-chat .chat-compose-row{grid-template-columns:minmax(0,1fr);gap:14px}#museum-chat .original-recording{max-width:340px;width:100%;justify-self:end}}
+
+/* Keep the four topics between the answer and question boxes. */
+#museum-chat .chat-log{margin-bottom:10px}
+#museum-chat .chat-suggestions{margin:0 0 10px;gap:8px 16px}
+#museum-chat .chat-compose-row .chat-form{margin-top:0}
+
+/* Share the topic row with the recording title to keep the input close. */
+@media(min-width:761px){
+ #museum-chat .chat-suggestions{padding-right:318px;margin-bottom:8px}
+ #museum-chat .original-recording{position:relative;gap:0}
+ #museum-chat .original-recording-label{position:absolute;left:0;bottom:calc(100% + 8px)}
+ .world-experience:fullscreen #museum-chat .chat-compose-row .chat-form{margin-top:0}
+}
+
+@media(min-width:761px) and (min-height:640px){
+ .world-experience:fullscreen #museum-chat{flex:1;min-height:0;overflow:hidden;padding:10px 30px}
+ .world-experience:fullscreen #museum-chat .conversation{display:flex;flex-direction:column;height:100%;min-height:0}
+ .world-experience:fullscreen #museum-chat .chat-log{flex:1;min-height:0;height:auto}
+ .world-experience:fullscreen #museum-chat .chat-suggestions,.world-experience:fullscreen #museum-chat .chat-compose-row{flex:none}
+}

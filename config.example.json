@@ -1,0 +1,4 @@
+{
+  "meshyApiKey": "",
+  "note": "Copy this file to config.local.json. Keep credentials local and never commit or share that file. No paid tasks run by default."
+}
